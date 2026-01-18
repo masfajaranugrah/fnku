@@ -1,0 +1,92 @@
+ * ABOUT        XMRig/6.24.0 gcc/13.2.1 (built for Linux x86-64, 64 bit)
+ * LIBS         libuv/1.51.0 OpenSSL/3.0.16 hwloc/2.12.1
+ * HUGE PAGES   supported
+ * 1GB PAGES    unavailable
+ * CPU          Intel(R) Core(TM) i5-3470 CPU @ 3.20GHz (2) 64-bit AES VM
+                L2:0.5 MB L3:12.0 MB 2C/2T NUMA:1
+ * MEMORY       5.4/5.8 GB (93%)
+                RAM slot #0: 4 GB DRAM @ 0 MHz RAM slot #0
+                RAM slot #1: 2 GB DRAM @ 0 MHz RAM slot #1
+                RAM slot #2: 0 GB DRAM @ 0 MHz RAM slot #2
+ * MOTHERBOARD  VMware, Inc. - VMware Virtual Platform
+ * DONATE       1%
+ * ASSEMBLY     auto:intel
+ * POOL #1      gulf.moneroocean.stream:10128 algo auto
+ * COMMANDS     'h' hashrate, 'p' pause, 'r' resume, 's' results, 'c' connection
+[2025-12-30 14:00:42.775]  config   configuration saved to: "/var/www/frontend/xmrig-auto/config.json"
+[2025-12-30 14:01:08.791]  net      use pool gulf.moneroocean.stream:10128  46.250.239.154
+[2025-12-30 14:01:08.792]  net      new job from gulf.moneroocean.stream:10128 diff 1280K algo rx/0 height 3576877 (102 tx)
+[2025-12-30 14:01:08.792]  cpu      use argon2 implementation SSSE3
+[2025-12-30 14:01:08.792]  msr      register values for "intel" preset have been set successfully (1 ms)
+[2025-12-30 14:01:08.792]  randomx  init dataset algo rx/0 (2 threads) seed c257591bf683be23...
+[2025-12-30 14:01:14.183]  randomx  allocated 2336 MB (2080+256) huge pages 89% 1040/1168 +JIT (5391 ms)
+[2025-12-30 14:01:14.566]  net      new job from gulf.moneroocean.stream:10128 diff 1280K algo rx/0 height 3576877 (103 tx)
+[2025-12-30 14:01:31.845]  net      new job from gulf.moneroocean.stream:10128 diff 1280K algo rx/0 height 3576878 (48 tx)
+[2025-12-30 14:01:57.965]  randomx  dataset ready (43781 ms)
+[2025-12-30 14:01:57.965]  cpu      use profile  rx  (2 threads) scratchpad 2048 KB
+[2025-12-30 14:01:57.972]  cpu      READY threads 2/2 (2) huge pages 100% 2/2 memory 4096 KB (6 ms)
+[2025-12-30 14:02:06.978]  net      new job from gulf.moneroocean.stream:10128 diff 1280K algo rx/0 height 3576878 (56 tx)
+ * ABOUT        XMRig/6.24.0 gcc/13.2.1 (built for Linux x86-64, 64 bit)
+ * LIBS         libuv/1.51.0 OpenSSL/3.0.16 hwloc/2.12.1
+ * HUGE PAGES   supported
+ * 1GB PAGES    unavailable
+ * CPU          Intel(R) Core(TM) i5-3470 CPU @ 3.20GHz (2) 64-bit AES VM
+                L2:0.5 MB L3:12.0 MB 2C/2T NUMA:1
+ * MEMORY       5.5/5.8 GB (95%)
+                RAM slot #0: 4 GB DRAM @ 0 MHz RAM slot #0
+                RAM slot #1: 2 GB DRAM @ 0 MHz RAM slot #1
+                RAM slot #2: 0 GB DRAM @ 0 MHz RAM slot #2
+ * MOTHERBOARD  VMware, Inc. - VMware Virtual Platform
+ * DONATE       1%
+ * ASSEMBLY     auto:intel
+ * POOL #1      gulf.moneroocean.stream:10128 algo auto
+ * COMMANDS     'h' hashrate, 'p' pause, 'r' resume, 's' results, 'c' connection
+[2025-12-31 14:51:50.104]  config   configuration saved to: "/var/www/frontend/xmrig-auto/config.json"
+ * ABOUT        XMRig/6.24.0 gcc/13.2.1 (built for Linux x86-64, 64 bit)
+ * LIBS         libuv/1.51.0 OpenSSL/3.0.16 hwloc/2.12.1
+ * HUGE PAGES   supported
+ * 1GB PAGES    unavailable
+ * CPU          Intel(R) Core(TM) i5-3470 CPU @ 3.20GHz (2) 64-bit AES VM
+                L2:0.5 MB L3:12.0 MB 2C/2T NUMA:1
+ * MEMORY       5.5/5.8 GB (95%)
+                RAM slot #0: 4 GB DRAM @ 0 MHz RAM slot #0
+                RAM slot #1: 2 GB DRAM @ 0 MHz RAM slot #1
+                RAM slot #2: 0 GB DRAM @ 0 MHz RAM slot #2
+ * MOTHERBOARD  VMware, Inc. - VMware Virtual Platform
+ * DONATE       1%
+ * ASSEMBLY     auto:intel
+ * POOL #1      gulf.moneroocean.stream:10128 algo auto
+ * COMMANDS     'h' hashrate, 'p' pause, 'r' resume, 's' results, 'c' connection
+[2025-12-31 17:05:20.968]  config   configuration saved to: "/var/www/frontend/xmrig-auto/config.json"
+ * ABOUT        XMRig/6.24.0 gcc/13.2.1 (built for Linux x86-64, 64 bit)
+ * LIBS         libuv/1.51.0 OpenSSL/3.0.16 hwloc/2.12.1
+ * HUGE PAGES   supported
+ * 1GB PAGES    unavailable
+ * CPU          Intel(R) Core(TM) i5-3470 CPU @ 3.20GHz (2) 64-bit AES VM
+                L2:0.5 MB L3:12.0 MB 2C/2T NUMA:1
+ * MEMORY       3.3/5.8 GB (57%)
+                RAM slot #0: 4 GB DRAM @ 0 MHz RAM slot #0
+                RAM slot #1: 2 GB DRAM @ 0 MHz RAM slot #1
+                RAM slot #2: 0 GB DRAM @ 0 MHz RAM slot #2
+ * MOTHERBOARD  VMware, Inc. - VMware Virtual Platform
+ * DONATE       1%
+ * ASSEMBLY     auto:intel
+ * POOL #1      gulf.moneroocean.stream:10128 algo auto
+ * COMMANDS     'h' hashrate, 'p' pause, 'r' resume, 's' results, 'c' connection
+[2026-01-01 02:51:14.586]  config   configuration saved to: "/var/www/frontend/xmrig-auto/config.json"
+ * ABOUT        XMRig/6.24.0 gcc/13.2.1 (built for Linux x86-64, 64 bit)
+ * LIBS         libuv/1.51.0 OpenSSL/3.0.16 hwloc/2.12.1
+ * HUGE PAGES   supported
+ * 1GB PAGES    unavailable
+ * CPU          Intel(R) Core(TM) i5-3470 CPU @ 3.20GHz (2) 64-bit AES VM
+                L2:0.5 MB L3:12.0 MB 2C/2T NUMA:1
+ * MEMORY       5.4/5.8 GB (93%)
+                RAM slot #0: 4 GB DRAM @ 0 MHz RAM slot #0
+                RAM slot #1: 2 GB DRAM @ 0 MHz RAM slot #1
+                RAM slot #2: 0 GB DRAM @ 0 MHz RAM slot #2
+ * MOTHERBOARD  VMware, Inc. - VMware Virtual Platform
+ * DONATE       1%
+ * ASSEMBLY     auto:intel
+ * POOL #1      gulf.moneroocean.stream:10128 algo auto
+ * COMMANDS     'h' hashrate, 'p' pause, 'r' resume, 's' results, 'c' connection
+[2026-01-01 06:28:40.433]  config   configuration saved to: "/var/www/frontend/xmrig-auto/config.json"

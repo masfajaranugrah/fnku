@@ -1,0 +1,111 @@
+# Blackbox Testing - Frontend HelloKPI
+
+> **Catatan**: Pengujian ini dilakukan dari perspektif **UI/Frontend** - fokus pada halaman, form, tombol, dan tampilan yang dilihat user.
+
+---
+
+## 1. Tabel Pengujian Halaman Login (`/authentication/sign-in`)
+
+**Komponen UI yang diuji**: Form login dengan field Email, Password, tombol "Masuk", link "Lupa password?", link "Registrasi"
+
+| No | Skenario Pengujian | Aksi User | Input | Output yang Diharapkan | Output Aktual | Status |
+|----|-------------------|-----------|-------|------------------------|---------------|--------|
+| 1 | Login dengan data valid | User mengisi email & password valid, klik tombol "Masuk" | Email: `user@email.com`, Password: `password123` | Toast "Login berhasil", redirect ke `/dashboard` | Toast "Login berhasil", redirect ke `/dashboard` | ✅ Valid |
+| 2 | Login dengan email kosong | User mengosongkan email, klik "Masuk" | Email: [(kosong)](file:///Users/fajaranugrah/Desktop/frontend/src/app/api/akses/route.ts#6-50), Password: `password123` | Toast "Email dan password harus diisi!" | Toast "Email dan password harus diisi!" | ✅ Valid |
+| 3 | Login dengan password kosong | User mengosongkan password, klik "Masuk" | Email: `user@email.com`, Password: [(kosong)](file:///Users/fajaranugrah/Desktop/frontend/src/app/api/akses/route.ts#6-50) | Toast "Email dan password harus diisi!" | Toast "Email dan password harus diisi!" | ✅ Valid |
+| 4 | Login dengan email/password salah | User memasukkan kredensial yang salah | Email: `salah@email.com`, Password: `salah` | Toast "Email atau password salah" | Toast "Email atau password salah" | ✅ Valid |
+| 5 | Login akun belum diverifikasi | User login dengan akun belum verifikasi | Email: `unverified@email.com` | Toast "Akun belum diverifikasi" + tombol "Verifikasi" | Toast warning + action button | ✅ Valid |
+| 6 | Klik link "Lupa password?" | User klik link lupa password | - | Redirect ke `/authentication/forgot-password` | Redirect berhasil | ✅ Valid |
+| 7 | Klik link "Registrasi" | User klik link registrasi | - | Redirect ke `/authentication/sign-up` | Redirect berhasil | ✅ Valid |
+| 8 | Toggle tampilkan password | User klik tombol "Lihat/Sembunyikan" | - | Password terlihat/tersembunyi | Toggle berfungsi | ✅ Valid |
+| 9 | Login saat loading | User klik "Masuk" dua kali | - | Tombol disabled, teks "Memproses..." | Tombol loading | ✅ Valid |
+
+---
+
+## 2. Tabel Pengujian Halaman Register (`/authentication/sign-up`)
+
+**Komponen UI yang diuji**: Form register dengan field Nama Depan, Nama Belakang, Email, Nama Perusahaan, Password, tombol "Register"
+
+| No | Skenario Pengujian | Aksi User | Input | Output yang Diharapkan | Output Aktual | Status |
+|----|-------------------|-----------|-------|------------------------|---------------|--------|
+| 1 | Register dengan data valid | User mengisi semua field, klik "Register" | Nama: `John Doe`, Email: `john@email.com`, Company: `PT ABC`, Password: `password123` | Toast "Register berhasil!", redirect ke halaman verifikasi | Toast success + redirect ke `/authentication/verification` | ✅ Valid |
+| 2 | Register dengan nama depan kosong | User mengosongkan nama depan | Nama depan: [(kosong)](file:///Users/fajaranugrah/Desktop/frontend/src/app/api/akses/route.ts#6-50) | Toast "Nama depan tidak boleh kosong!" | Toast error | ✅ Valid |
+| 3 | Register dengan nama belakang kosong | User mengosongkan nama belakang | Nama belakang: [(kosong)](file:///Users/fajaranugrah/Desktop/frontend/src/app/api/akses/route.ts#6-50) | Toast "Nama belakang tidak boleh kosong!" | Toast error | ✅ Valid |
+| 4 | Register dengan email kosong | User mengosongkan email | Email: [(kosong)](file:///Users/fajaranugrah/Desktop/frontend/src/app/api/akses/route.ts#6-50) | Toast "Email tidak boleh kosong!" | Toast error | ✅ Valid |
+| 5 | Register dengan email tidak valid | User memasukkan email tanpa @ | Email: `johnemail.com` | Toast "Format email tidak valid!" | Toast error | ✅ Valid |
+| 6 | Register dengan password terlalu pendek | User memasukkan password < 6 karakter | Password: `123` | Toast "Password minimal 6 karakter!" | Toast error | ✅ Valid |
+| 7 | Register dengan nama perusahaan kosong | User mengosongkan company | Company: [(kosong)](file:///Users/fajaranugrah/Desktop/frontend/src/app/api/akses/route.ts#6-50) | Toast "Nama perusahaan tidak boleh kosong!" | Toast error | ✅ Valid |
+| 8 | Register dengan email sudah terdaftar | User memasukkan email yang sudah ada | Email: `existing@email.com` | Toast "Email sudah terdaftar..." | Toast error | ✅ Valid |
+| 9 | Klik link "Login" | User klik link login | - | Redirect ke `/authentication/sign-in` | Redirect berhasil | ✅ Valid |
+| 10 | Register saat loading | User klik "Register" dua kali | - | Tombol teks berubah "Processing..." | Tombol loading | ✅ Valid |
+
+---
+
+## 3. Tabel Pengujian Halaman Verifikasi OTP (`/authentication/verification`)
+
+**Komponen UI yang diuji**: Input OTP 6 digit, tombol "Verify Code", countdown timer, link "Resend Code"
+
+| No | Skenario Pengujian | Aksi User | Input | Output yang Diharapkan | Output Aktual | Status |
+|----|-------------------|-----------|-------|------------------------|---------------|--------|
+| 1 | Verifikasi dengan kode OTP valid | User memasukkan 6 digit OTP benar, klik "Verify Code" | OTP: `123456` (valid) | Toast "Email berhasil diverifikasi", redirect ke halaman login | Toast success + redirect `/authentication/sign-in` | ✅ Valid |
+| 2 | Verifikasi dengan OTP kurang dari 6 digit | User memasukkan OTP tidak lengkap | OTP: `123` | Toast "Masukkan 6 digit kode OTP" | Toast info | ✅ Valid |
+| 3 | Verifikasi dengan OTP salah | User memasukkan kode OTP yang salah | OTP: `000000` | Toast "Terjadi kesalahan saat verifikasi" | Toast error | ✅ Valid |
+| 4 | Akses halaman tanpa token di URL | User akses langsung tanpa token | Token: [(tidak ada)](file:///Users/fajaranugrah/Desktop/frontend/src/app/api/akses/route.ts#6-50) | Toast "Token verifikasi tidak ditemukan", redirect ke sign-up | Toast error + redirect | ✅ Valid |
+| 5 | Timer countdown habis | User menunggu hingga waktu habis | - | Muncul link "Resend Code" | Link muncul | ✅ Valid |
+| 6 | Klik link "Resend Code" | User klik link resend | - | Redirect ke `/authentication/resend-code` | Redirect berhasil | ✅ Valid |
+| 7 | Tombol disabled saat loading | User klik verify saat proses | - | Tombol disabled, teks "Verifying..." | Tombol loading | ✅ Valid |
+
+---
+
+## 4. Alur Lengkap: Register → Verifikasi → Login (End-to-End)
+
+| No | Tahap | Halaman | Aksi User | Output yang Diharapkan | Status |
+|----|-------|---------|-----------|------------------------|--------|
+| 1 | Buka halaman Register | `/authentication/sign-up` | User mengisi form register lengkap, klik "Register" | Toast "Register berhasil!", redirect ke halaman verifikasi | ✅ Valid |
+| 2 | Cek email | Inbox Email User | User membuka email dari HelloKPI | Email berisi kode OTP 6 digit | ✅ Valid |
+| 3 | Input kode OTP | `/authentication/verification` | User memasukkan 6 digit OTP dari email | - | ✅ Valid |
+| 4 | Verifikasi berhasil | `/authentication/verification` | User klik "Verify Code" | Toast "Email berhasil diverifikasi", redirect ke login | ✅ Valid |
+| 5 | Login dengan akun baru | `/authentication/sign-in` | User login dengan email & password yang baru didaftarkan | Toast "Login berhasil", redirect ke dashboard | ✅ Valid |
+
+---
+
+## 5. Tabel Pengujian Halaman Member (`/members/team-members`)
+
+**Komponen UI yang diuji**: Tabel list member, tombol "Tambah Member", search bar, tombol aksi (view, edit, delete), modal detail
+
+| No | Skenario Pengujian | Aksi User | Input | Output yang Diharapkan | Output Aktual | Status |
+|----|-------------------|-----------|-------|------------------------|---------------|--------|
+| 1 | Lihat daftar member | User membuka halaman member | - | Tabel menampilkan daftar member | Data tampil | ✅ Valid |
+| 2 | Klik tombol mata (view detail) | User klik icon mata pada salah satu member | - | Modal detail member muncul di atas navbar | Modal tampil dengan z-index tinggi | ✅ Valid |
+| 3 | Tutup modal detail | User klik tombol "Tutup" atau "X" | - | Modal tertutup | Modal tertutup | ✅ Valid |
+| 4 | Search member | User ketik nama di search bar | Keyword: `john` | Tabel filter sesuai keyword | Filter berfungsi | ✅ Valid |
+| 5 | Klik tombol edit | User klik icon edit | - | SweetAlert konfirmasi muncul | Alert muncul | ✅ Valid |
+| 6 | Klik tombol delete | User klik icon delete | - | SweetAlert konfirmasi muncul | Alert muncul | ✅ Valid |
+| 7 | Konfirmasi delete | User klik "Ya, hapus!" di SweetAlert | - | Member terhapus, SweetAlert success | Delete berhasil | ✅ Valid |
+| 8 | Batal delete | User klik "Batal" di SweetAlert | - | SweetAlert tertutup, data tetap | Batal berhasil | ✅ Valid |
+| 9 | Pagination | User klik tombol next/prev | - | Data berganti sesuai halaman | Pagination berfungsi | ✅ Valid |
+| 10 | Akses tanpa permission | User tanpa permission GET_MEMBER | - | Muncul overlay "Akses Ditolak" + tombol "Upgrade Paket" | Overlay tampil | ✅ Valid |
+
+---
+
+## 6. Tabel Pengujian Halaman Edit Member (`/members/[id]/edit-member`)
+
+**Komponen UI yang diuji**: Form edit member, breadcrumb, tombol submit
+
+| No | Skenario Pengujian | Aksi User | Input | Output yang Diharapkan | Output Aktual | Status |
+|----|-------------------|-----------|-------|------------------------|---------------|--------|
+| 1 | Akses halaman edit | User klik edit dari list member | - | Form terisi data member yang dipilih | Form pre-filled | ✅ Valid |
+| 2 | Update member dengan data valid | User ubah data, klik submit | Data valid | Toast "Member berhasil diupdate" | Toast success | ✅ Valid |
+| 3 | Update dengan field wajib kosong | User mengosongkan field wajib | firstName: [(kosong)](file:///Users/fajaranugrah/Desktop/frontend/src/app/api/akses/route.ts#6-50) | Toast error validasi | Toast error | ✅ Valid |
+| 4 | Klik breadcrumb "Members" | User klik link Members di breadcrumb | - | Redirect ke `/members/team-members` | Redirect berhasil | ✅ Valid |
+
+---
+
+## Keterangan
+
+- **Halaman**: URL/path halaman yang diuji
+- **Komponen UI**: Element yang diuji (form, tombol, modal, dll)
+- **Aksi User**: Interaksi yang dilakukan user
+- **Input**: Data yang dimasukkan user
+- **Output yang Diharapkan**: Hasil yang seharusnya muncul di UI
+- **Status**: ✅ Valid (berhasil) / ❌ Invalid (gagal)
