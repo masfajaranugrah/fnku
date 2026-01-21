@@ -26,6 +26,27 @@ export default function Laporan() {
   const [currentPage, setCurrentPage] = useState(1);
   const perPage = 10;
 
+  const [permLoading, setPermLoading] = useState(true);
+  const [denied, setDenied] = useState(false);
+
+  useEffect(() => {
+    const loadPermissions = async () => {
+      try {
+        const res = await axios.get("/api/akses");
+        const userPermissions =
+          res?.data?.paketData?.data?.permissions ?? [];
+
+        if (!userPermissions.includes("GET_LAPORAN")) {
+          setDenied(true);
+        }
+      } catch (err) {
+      } finally {
+        setPermLoading(false);
+      }
+    };
+    loadPermissions();
+  }, []);
+
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -173,8 +194,32 @@ export default function Laporan() {
   };
 
 
+  if (permLoading) {
+    return (
+      <div className="flex min-h-[320px] items-center justify-center p-5 bg-white rounded shadow-md text-gray-500">
+        Loading data...
+      </div>
+    );
+  }
+
   return (
-    <div className="p-5 bg-white rounded shadow-md">
+    <div className={`relative p-5 bg-white rounded shadow-md ${denied ? "min-h-[500px]" : ""}`}>
+      {/* OVERLAY AKSES */}
+      {denied && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center rounded-md overflow-hidden">
+          <div className="absolute inset-0 backdrop-blur-sm  "></div>
+          <div className="relative w-full h-full flex flex-col items-center justify-center">
+            <div className="w-full   h-[500px]  rounded-md p-6 sm:p-8 md:p-10 text-center flex flex-col items-center justify-center max-w-lg ">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mb-4 mx-auto bg-gray-50 rounded-full">
+                <i className="material-symbols-outlined text-4xl sm:text-5xl text-gray-600">lock</i>
+              </div>
+              <h3 className="text-lg sm:text-xl font-semibold mb-2 text-gray-800">Akses Ditolak</h3>
+              <p className="text-gray-600 mb-4 text-xs sm:text-sm">Paket Anda tidak memiliki izin untuk fitur ini.</p>
+              <a href="/langganan" className="px-4 py-2 sm:px-5 sm:py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition text-xs sm:text-sm shadow-lg shadow-blue-600/20">Upgrade Paket</a>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="flex gap-3 mb-3">
         <input
           className="border px-3 py-1 rounded w-64"
